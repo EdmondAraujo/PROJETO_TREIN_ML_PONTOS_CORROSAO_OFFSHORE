@@ -1,0 +1,23 @@
+# Core científico
+numpy>=1.24
+opencv-python>=4.8
+matplotlib>=3.7
+
+# Deep Learning
+torch>=2.0
+torchvision>=0.15
+
+# Aumento de dados para segmentação
+albumentations>=1.3
+
+# Banco de dados vetorial
+chromadb>=0.4.22
+
+# Utilidades
+tqdm>=4.65
+PyYAML>=6.0
+scikit-learn>=1.3
+
+# Dashboard (camada de visualização)
+streamlit>=1.32
+pandas>=2.0

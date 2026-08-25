@@ -1,0 +1,53 @@
+projeto:
+  nome: "offshore-corrosion-ai"
+  versao: "0.1.0"
+
+dados:
+  train_images: "./data/train/images"
+  train_masks: "./data/train/masks"
+  val_images: "./data/val/images"
+  val_masks: "./data/val/masks"
+  num_classes: 4          # 0=fundo | 1=leve | 2=moderada | 3=critica
+  image_size: 512         # múltiplo de 16 (requisito da U-Net)
+
+modelo:
+  arquitetura: "unet"
+  checkpoint: ""          # ex.: "./runs/unet_corrosion/best.pt"
+
+treino:
+  epochs: 100
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 4
+  amp: true
+  patience: 15
+  # Pesos de classe (CE): fundo subrepresentado no peso para compensar desbalanceamento
+  class_weights: [0.2, 1.0, 2.0, 3.0]
+
+embeddings:
+  checkpoint: ""          # classificador ResNet50 treinado (opcional); vazio = backbone ImageNet
+  batch_size: 32
+
+vector_db:
+  diretorio: "./outputs/chroma_db"
+  colecao: "corrosao_cases"
+  top_k: 5
+
+alertas:
+  thresholds:
+    risco_amarelo: 0.35
+    risco_vermelho: 0.65
+    consenso_knn: 0.60        # fração ponderada de vizinhos para escalonamento
+    area_critica_escalacao: 0.03  # >= 3% de pixels críticos => vermelho
+  pesos_membro:
+    splash_zone: 1.25
+    jacket_leg: 1.20
+    deck_beam: 1.10
+    generico: 1.00
+    superestrutura: 0.95
+  prazo_preventiva_dias: 60
+
+saidas:
+  relatorios: "./outputs/reports"
+  ordens_servico: "./outputs/work_orders"
